@@ -8,12 +8,14 @@ import { authRoutes, statsRoutes, userRoutes } from './routes/other.js';
 
 /**
  * Builds the Express app. The database and clock are passed in, so tests can use an
- * in-memory database and a fixed "now".
+ * in-memory database and a fixed "now". `trustProxy` is Express's "trust proxy" setting.
  */
-export function createApp({ db, now = () => new Date(), secureCookies = false } = {}) {
+export function createApp({ db, now = () => new Date(), secureCookies = false, trustProxy = 'loopback' } = {}) {
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', 'loopback');
+  // Behind a hosting proxy (Render, Azure, Nginx), trust it so req.ip is the visitor's address,
+  // which the login rate limiter depends on.
+  app.set('trust proxy', trustProxy);
 
   app.use(helmet({
     contentSecurityPolicy: {

@@ -73,7 +73,9 @@ The first run creates `helpdesk.db` with a fictional company's IT queue. The sig
 | lerato@example.com | Staff (Finance) |
 | admin@example.com | IT admin |
 
-Settings (environment variables): `PORT` (default 3000), `DB_FILE` (default `helpdesk.db`), `SEED_DEMO=false` to start empty, and `NODE_ENV=production` for secure cookies.
+Settings (environment variables): `PORT` (default 3000), `DB_FILE` (default `helpdesk.db`), `SEED_DEMO=false` to start empty, `NODE_ENV=production` for secure cookies, and `TRUST_PROXY=1` when the app runs behind a hosting proxy (so the login rate limiter sees each visitor's real address).
+
+**Deploy:** `render.yaml` is a [Render](https://render.com) Blueprint. On Render choose *New > Blueprint*, pick this repository and apply it. The free plan sleeps after 15 minutes without visitors and resets the demo data when it wakes.
 
 ## Tests
 

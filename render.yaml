@@ -1,0 +1,19 @@
+# Render Blueprint: deploys the helpdesk as a free web service.
+# On Render: New > Blueprint, pick this repository, then Apply.
+# The free plan sleeps after 15 minutes without visitors and its disk is wiped on restart,
+# so the demo data is recreated each time it wakes up.
+services:
+  - type: web
+    name: it-helpdesk
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
